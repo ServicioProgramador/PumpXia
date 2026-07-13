@@ -1,0 +1,451 @@
+app:
+  name: PumpXia
+  mode: ALERT_ONLY
+  scan_interval_seconds: 60
+  scan_on_startup: true
+  align_scan_to_clock: true
+  align_scan_minutes: 60
+  max_symbols_per_cycle: 1000
+  quote: USDT
+  log_file: logs/signals.log
+  signals_csv: data/signals.csv
+bitunix:
+  base_url: https://fapi.bitunix.com
+  request_timeout_seconds: 10
+  request_retries: 3
+  retry_sleep_seconds: 0.35
+  request_delay_seconds: 0.18
+  depth_limit: '15'
+  kline_limit: 120
+  symbols_mode: ALL
+  max_extra_symbols: 1000
+  priority_watchlist:
+  - BTCUSDT
+  - ETHUSDT
+  - SOLUSDT
+  - BNBUSDT
+  - BCHUSDT
+  - XRPUSDT
+  - ADAUSDT
+  - DOGEUSDT
+  - LINKUSDT
+  - LTCUSDT
+  - AVAXUSDT
+  - DOTUSDT
+  - TRXUSDT
+  - PAXGUSDT
+  - XAUTUSDT
+  - PIEVERSEUSDT
+  - SIRENUSDT
+  - STGUSDT
+  - MEGAUSDT
+  - PUMPFUNUSDT
+  - PUMPUSDT
+  - FARTCOINUSDT
+  - USELESSUSDT
+  - MEMEUSDT
+  - POPCATUSDT
+  - TURBOUSDT
+  - PNUTUSDT
+  - MOODENGUSDT
+  watchlist:
+  - PIEVERSEUSDT
+  - SIRENUSDT
+  - STGUSDT
+  - MEGAUSDT
+pump_rules:
+  min_change_5m: 20
+  min_change_15m: 50
+  min_change_1h: 100
+  extreme_change_1h: 250
+  extreme_change_24h: 400
+liquidity_rules:
+  max_spread_percent: 1.2
+  min_quote_volume_24h: 100000
+  min_orderbook_depth_usdt: 10000
+short_setup_rules:
+  require_pullback_from_high: true
+  min_pullback_from_high_percent: 4
+  require_upper_wick: true
+  min_upper_wick_percent: 1.2
+  min_red_candles_after_pump: 1
+score_rules:
+  volume_ratio_5m_good: 3.0
+  volume_ratio_15m_good: 2.0
+alerts:
+  telegram_enabled: true
+  console_enabled: true
+  cooldown_minutes_per_symbol: 20
+  subscribers_file: data/telegram_subscribers.json
+  updates_state_file: data/telegram_updates_state.json
+  trader_settings_file: data/trader_settings.json
+  technical_telegram_enabled: true
+  technical_min_confidence: 90
+  technical_max_alerts_per_cycle: 5
+  technical_min_volume_ratio_5m: 0.0
+  technical_min_quote_volume_24h: 100000
+  technical_min_depth_usdt: 10000
+  technical_max_spread_percent: 1.0
+  technical_cooldown_minutes_per_symbol: 120
+  technical_alert_schedule_enabled: true
+  technical_alert_schedule_minutes:
+  - 0
+  technical_alert_schedule_window_minutes: 8
+  technical_high_pumpdump_immediate_enabled: true
+  technical_high_pumpdump_min_confidence: 90
+  technical_high_pumpdump_min_volume_ratio_5m: 3.0
+  technical_high_pumpdump_min_pump_peak_pct: 8.0
+  technical_high_pumpdump_min_abs_move_percent: 5.0
+  technical_high_pumpdump_max_alerts_per_cycle: 3
+  technical_trades_file: data/technical_trades.json
+  technical_trades_events_csv: data/technical_trades_events.csv
+  technical_trade_tracking_telegram_enabled: true
+  technical_trade_daily_review: true
+  # v10 Precision Tracker: política ante TP y SL en la MISMA vela 1m.
+  # WORST_CASE = SL primero (conservador, recomendado para calibrar).
+  # CANDLE_COLOR = heurística por color de vela. BEST_CASE solo para cotas.
+  intra_candle_policy: WORST_CASE
+  # Costos usados en el PnL neto estimado del cierre diario (por pierna).
+  pnl_taker_fee_pct: 0.06
+  pnl_slippage_pct: 0.03
+  technical_trade_daily_summary_telegram_enabled: true
+  technical_trade_intraday_telegram_enabled: false
+  technical_trade_daily_summary_hour_arg: 0
+  technical_trade_daily_summary_minute_arg: 5
+  technical_long_min_confidence: 95
+  technical_long_min_volume_ratio_5m: 2.0
+  technical_long_rsi_min: 45
+  technical_long_rsi_max: 75
+  technical_long_require_positive_momentum: true
+  technical_long_block_bearish_structure: true
+  technical_long_min_votes: 7
+  technical_short_min_confidence: 90
+  technical_short_min_volume_ratio_5m: 1.5
+  technical_short_rsi_min: 25
+  technical_short_rsi_max: 70
+  technical_short_require_momentum_5m_15m: true
+  technical_short_min_votes: 7
+  technical_short_require_pump_context: false
+  technical_short_min_pump_peak_pct: 2.0
+  technical_btc_context_enabled: true
+  technical_btc_context_symbol: BTCUSDT
+  technical_btc_neutral_allow: true
+  technical_btc_countertrend_allowed: false
+  technical_btc_countertrend_min_confidence: 98
+  technical_btc_countertrend_min_volume_ratio_5m: 5.0
+  technical_btc_countertrend_min_pump_peak_pct: 5.0
+  technical_include_major_assets: true
+  technical_major_assets:
+  - BTCUSDT
+  - ETHUSDT
+  - SOLUSDT
+  - BNBUSDT
+  - BCHUSDT
+  - XRPUSDT
+  - ADAUSDT
+  - DOGEUSDT
+  - LINKUSDT
+  - LTCUSDT
+  - AVAXUSDT
+  - DOTUSDT
+  - TRXUSDT
+  - PAXGUSDT
+  - XAUTUSDT
+technical_engine:
+  enabled: true
+  post_pump_short:
+    enabled: true
+    min_pump_peak_pct: 8.0
+    min_1h_change_pct: 6.0
+    min_pullback_from_high_pct: 1.0
+    require_recent_negative: true
+smc_engine:
+  enabled: true
+  swing_lookback: 140
+  fvg_lookback: 100
+  liquidity_lookback: 50
+  near_level_pct: 0.6
+  premium_discount_lookback: 120
+  rejection_wick_pct: 1.2
+  late_distance_from_vwap_pct: 1.8
+  swing_left: 3
+  swing_right: 3
+  break_buffer_pct: 0.08
+  sweep_min_penetration_pct: 0.05
+  fvg_min_gap_pct: 0.08
+  # v10: tolerancias normalizadas por ATR. El buffer efectivo es
+  # max(break_buffer_pct, break_buffer_atr_mult * ATR%) — así un símbolo
+  # volátil no dispara BOS falsos y uno lento no requiere rupturas imposibles.
+  atr_period: 14
+  break_buffer_atr_mult: 0.15
+  sweep_penetration_atr_mult: 0.20
+  # v10: sweep multi-vela. Se busca en las últimas N velas (ya no sólo la
+  # última), con edad máxima para considerarlo vigente.
+  sweep_lookback_candles: 8
+  sweep_max_age: 12
+  # v10: Order Blocks. Última vela contraria antes de un desplazamiento de
+  # cuerpo >= mult * ATR. Se descartan OB mitigados o demasiado lejanos.
+  ob_lookback: 60
+  ob_displacement_atr_mult: 1.6
+  ob_max_distance_pct: 6.0
+  # v10: EQH/EQL. Dos swings casi iguales (tolerancia en múltiplos de ATR)
+  # marcan pool de liquidez.
+  eq_tolerance_atr_mult: 0.25
+entry_confirmation:
+  enabled: true
+  mode: balanced
+  profiles:
+    conservative:
+      min_entry_score: 82
+      max_blockers_for_confirmed: 0
+      min_adx_for_trend: 20
+      long:
+        min_volume_ratio_5m: 2.5
+        max_rsi: 70
+      short:
+        min_volume_ratio_5m: 1.8
+        post_pump_min_volume_ratio_5m: 1.2
+    balanced:
+      min_entry_score: 72
+      max_blockers_for_confirmed: 0
+      min_adx_for_trend: 18
+      # v11: la asimetría vieja (que endurecía LONG) venía de una muestra chica
+      # de un régimen. Los datos frescos mostraron que el sistema shorteaba 3x más
+      # que longueaba en mercado ALCISTA — apostando contra la tendencia. Se
+      # reequilibran los gates: LONG y SHORT compiten en igualdad y que el
+      # contexto de mercado (BTC regime) decida cuál conviene, no un gate rígido.
+      long:
+        min_volume_ratio_5m: 1.6
+        max_rsi: 76
+        min_entry_score: 72
+      short:
+        min_volume_ratio_5m: 1.5
+        post_pump_min_volume_ratio_5m: 1.0
+        min_entry_score: 72
+    aggressive:
+      min_entry_score: 66
+      max_blockers_for_confirmed: 0
+      min_adx_for_trend: 14
+      long:
+        min_volume_ratio_5m: 1.5
+        max_rsi: 78
+      short:
+        min_volume_ratio_5m: 1.0
+        post_pump_min_volume_ratio_5m: 0.8
+  send_only_confirmed: true
+  show_watch_in_dashboard: true
+  min_entry_score: 72
+  max_blockers_for_confirmed: 0
+  ema_fast: 10
+  ema_slow: 55
+  adx_period: 14
+  min_adx_for_trend: 18
+  long:
+    min_confidence: 95
+    min_volume_ratio_5m: 2.2
+    min_rsi: 48
+    max_rsi: 70
+    require_btc_bull_or_neutral: true
+    require_volume_confirmation: true
+    require_price_above_vwap: true
+    require_ema10_above_ema55: true
+    require_macd_positive: true
+    require_breakout_or_pullback: true
+    block_near_resistance: true
+    block_upper_wick_rejection: true
+    max_distance_from_vwap_pct: 2.0
+    use_adx_filter: true
+    min_entry_score: 80
+    min_smc_alignment: 45
+    min_smc_quality: 30
+    require_valid_objective: true
+    require_valid_sl: true
+    max_blockers_for_confirmed: 0
+  short:
+    min_confidence: 92
+    min_volume_ratio_5m: 1.4
+    min_rsi: 28
+    max_rsi: 68
+    require_btc_bear_or_neutral: true
+    require_volume_confirmation: true
+    require_price_below_vwap: true
+    require_ema10_below_ema55: true
+    require_macd_negative: true
+    require_breakdown_or_retest: true
+    block_near_support: true
+    block_lower_wick_rejection: true
+    max_distance_from_vwap_pct: 2.0
+    use_adx_filter: true
+    post_pump_min_pump_peak_pct: 8.0
+    post_pump_min_volume_ratio_5m: 1.0
+    post_pump_min_rsi: 20
+    post_pump_max_rsi: 82
+    min_entry_score: 72
+    min_smc_alignment: 25
+    min_smc_quality: 18
+    require_valid_objective: true
+    require_valid_sl: true
+    max_blockers_for_confirmed: 0
+risk_notes:
+  max_leverage_suggested: 2
+  max_capital_per_trade_percent: 1
+  daily_max_loss_percent: 3
+execution_safety:
+  live_trading_enabled: false
+  require_manual_confirm: true
+  max_leverage_allowed: 10
+  max_risk_percent_allowed: 3
+  daily_max_loss_percent: 3
+autotrade:
+  enabled: true
+  execution_backend: BITUNIX
+  mode: LIVE_GUARDED
+  require_conectarbot: true
+  require_liveguard: true
+  allow_streamlit_manual: true
+  allow_telegram_manual: false
+  allow_full_autopilot: false
+  allowed_entry_status:
+  - LONG_CONFIRMED
+  - SHORT_CONFIRMED
+  state_file: data/autotrade_state.json
+  orders_file: data/autotrade_orders.csv
+  max_open_positions: 1
+  max_trades_per_day: 3
+  max_leverage_allowed: 20
+  max_risk_percent_allowed: 2.0
+  order_type: MARKET
+  default_qty_precision: 3
+  client_id_prefix: PumpXia
+  use_embedded_tpsl: true
+  tpsl_stop_type: MARK_PRICE
+  tpsl_order_type: MARKET
+  set_leverage_before_order: true
+  margin_coin: USDT
+  live_balance_reserve_usdt: 0.0
+  manual_profiles:
+    default:
+      leverage: 0
+      sl_price_percent: 2.0
+      risk_percent: 1.0
+      tp_close_percents:
+      - 20
+      - 50
+      - 100
+      label: Default
+      notes: Palanca automática 2x-10x según ATR, spread, profundidad y volumen.
+    conservador:
+      leverage: 4
+      sl_price_percent: 2.0
+      risk_percent: 0.5
+      tp_close_percents:
+      - 20
+      - 50
+      - 100
+      label: Conservador
+    equilibrado:
+      leverage: 7
+      sl_price_percent: 2.0
+      risk_percent: 1.0
+      tp_close_percents:
+      - 20
+      - 50
+      - 100
+      label: Equilibrado
+    agresivo:
+      leverage: 15
+      sl_price_percent: 2.0
+      risk_percent: 1.0
+      tp_close_percents:
+      - 20
+      - 50
+      - 100
+      label: Agresivo
+    mugre:
+      leverage: 5
+      sl_price_percent: 4.0
+      risk_percent: 1.0
+      tp_close_percents:
+      - 20
+      - 50
+      - 100
+      label: Mugre
+objective_engine:
+  enabled: true
+  lookback: 120
+  pivot_left: 2
+  pivot_right: 2
+  atr_period: 14
+  min_objective_gap_pct: 0.35
+  max_normal_objective_gap_pct: 12.0
+  max_sl_pct: 3.0
+  mugre_max_sl_pct: 4.0
+  min_rr: 0.7
+  # v11.1: SL con piso por ATR (fuera del ruido) y TP1 con ratio mínimo.
+  # Los datos mostraron SL a 0.62% (dentro del ruido, barría antes de tiempo)
+  # y TP1 a 0.42% (ratio invertido 0.68). Ahora: SL mínimo 1.5×ATR, TP1 ≥1.5R.
+  sl_atr_mult: 1.5
+  min_tp1_rr: 1.5
+  # PRUEBA (Kevin): SL fijo por porcentaje. Con fixed_sl_enabled=true, el SL
+  # va SIEMPRE a fixed_sl_pct del entry (2%), o fixed_sl_mugre_pct en mugres (4%),
+  # ignorando pivots y ATR. Para volver al SL estructural: fixed_sl_enabled: false
+  fixed_sl_enabled: true
+  fixed_sl_pct: 2.0
+  fixed_sl_mugre_pct: 4.0
+  # PRUEBA PERSONAL (Kevin): SL fijo al 2% para LONG y SHORT. Ignora pivot/ATR.
+  # Para volver al comportamiento normal (SL por ATR): poné fixed_sl_pct: 0
+  fixed_sl_pct: 2.0
+  close_plan_accumulated:
+  - 20
+  - 50
+  - 100
+  move_to_break_even_after_obj1: true
+  trailing_structure_after_obj2: true
+  close_remainder_on_momentum_loss: true
+structure_exit:
+  enabled: true
+  mode: MONITOR_ONLY
+  timeframe: 1m
+  swing_left: 2
+  swing_right: 2
+  min_swing_move_pct: 0.25
+  break_buffer_pct: 0.05
+  break_even_buffer_pct: 0.12
+  break_even_tracking_enabled: true
+  max_structural_sl_pct: 2.0
+  min_candles_after_entry: 3
+  tp1_on_first_hh_ll: true
+  tp2_on_continuation_structure: true
+  close_on_invalidation: true
+  telegram_enabled: true
+  intraday_telegram_enabled: false
+  auto_close_live: false
+  notes: 'v6_3: tracking BETA de Break Even y trailing estructural. MONITOR_ONLY no
+    cierra posiciones reales.'
+ranking_context:
+  enabled: true
+  schedule_minutes:
+  - 0
+  - 20
+  - 40
+  scheduler_poll_seconds: 5
+  top_n_per_group: 25
+  candidate_limit: 45
+  kline_interval: 1m
+  kline_limit: 180
+  request_delay_seconds: 0.12
+  panel_min_score: 65
+  popup_min_score: 86
+  critical_min_score: 94
+  alert_cooldown_minutes: 40
+  alert_retention_hours: 24
+  telegram_critical_enabled: true
+  data_dir: data/ranking_context
+  allow_direct_trade: false
+smc_v9:
+  enabled: true
+  version: '9.0'
+  notes: BOS por cierre, CHoCH por swing protegido, sweep con reclaim, FVG persistente,
+    score separado LONG/SHORT.
+  legacy_data_cutover: Los CSV anteriores se conservan; el primer scan v9 crea cabecera
+    nueva y backup pre_v9.
